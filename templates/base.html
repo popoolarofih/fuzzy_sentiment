@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{% block title %}Fuzzy Sentiment Analysis{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">🔬</span>
+      <span>FuzzySentiment</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/" class="{% if request.path == '/' %}active{% endif %}">Analyze</a></li>
+      <li><a href="/evaluation" class="{% if request.path == '/evaluation' %}active{% endif %}">Evaluation</a></li>
+      <li><a href="/about" class="{% if request.path == '/about' %}active{% endif %}">About</a></li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <p>Fuzzy Logic-Based Sentiment Analysis &nbsp;|&nbsp;
+       Samuel Emeka Ogbonna &nbsp;|&nbsp; Dept. of Computer Science, FUNAAB</p>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

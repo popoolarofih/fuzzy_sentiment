@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}About – Fuzzy Sentiment{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <h1>About This System</h1>
+  <p class="hero-sub">Sentiment Analysis Based on Fuzzy Logic – B.Sc. Computer Science Project</p>
+</div>
+
+<section class="card">
+  <h2>🎓 Project Information</h2>
+  <table class="info-table">
+    <tr><td><strong>Title</strong></td><td>Sentiment Analysis Based on Fuzzy Logic</td></tr>
+    <tr><td><strong>Author</strong></td><td>Ogbonna Samuel Emeka</td></tr>
+    <tr><td><strong>Department</strong></td><td>Computer Science, College of Physical Sciences</td></tr>
+    <tr><td><strong>Institution</strong></td><td>Federal University of Agriculture, Abeokuta (FUNAAB)</td></tr>
+    <tr><td><strong>Degree</strong></td><td>Bachelor of Science (B.Sc.) in Computer Science</td></tr>
+  </table>
+</section>
+
+<section class="card">
+  <h2>⚙️ System Architecture</h2>
+  <p>This system implements a <strong>Mamdani-type Fuzzy Inference System (FIS)</strong>
+     for sentiment classification. The pipeline consists of five stages:</p>
+  <ol class="styled-list">
+    <li><strong>Text Preprocessing</strong> – cleaning, tokenization, stopword removal,
+        lemmatization, negation tagging</li>
+    <li><strong>Feature Extraction</strong> – AFINN lexicon sentiment score (SS),
+        negation density (ND), intensifier ratio (IR)</li>
+    <li><strong>Fuzzification</strong> – crisp inputs mapped to triangular/trapezoidal
+        membership functions</li>
+    <li><strong>Fuzzy Inference</strong> – 45-rule Mamdani rule base with min-max
+        inference and aggregation</li>
+    <li><strong>Defuzzification</strong> – centroid method produces a continuous
+        sentiment score in [0, 1]</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>🏷️ Sentiment Scale</h2>
+  <table class="eval-table">
+    <thead><tr><th>Score Range</th><th>Label</th><th>Interpretation</th></tr></thead>
+    <tbody>
+      <tr><td>0.00 – 0.20</td><td>🔴 Very Negative</td><td>Strongly negative opinion</td></tr>
+      <tr><td>0.20 – 0.40</td><td>🟠 Negative</td><td>Moderately negative opinion</td></tr>
+      <tr><td>0.40 – 0.60</td><td>⚪ Neutral</td><td>Balanced or ambiguous opinion</td></tr>
+      <tr><td>0.60 – 0.80</td><td>🟢 Positive</td><td>Moderately positive opinion</td></tr>
+      <tr><td>0.80 – 1.00</td><td>🔵 Very Positive</td><td>Strongly positive opinion</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>📚 Dataset</h2>
+  <p>The system is evaluated on the <strong>IMDB Large Movie Review Dataset</strong>
+     (Maas et al., 2011), containing 50,000 labelled movie reviews. The dataset is
+     downloaded automatically via Hugging Face Datasets when the evaluation script is run.</p>
+  <pre class="code-block">python evaluate_model.py</pre>
+</section>
+
+<section class="card">
+  <h2>🔗 API Endpoints</h2>
+  <table class="eval-table">
+    <thead><tr><th>Endpoint</th><th>Method</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>POST /analyze</code></td><td>POST</td>
+          <td>Analyze a single text. JSON body: <code>{"text": "..."}</code></td></tr>
+      <tr><td><code>POST /batch</code></td><td>POST</td>
+          <td>Analyze up to 20 texts. JSON body: <code>{"texts": [...]}</code></td></tr>
+      <tr><td><code>GET /evaluation</code></td><td>GET</td>
+          <td>View model evaluation report</td></tr>
+      <tr><td><code>GET /api/health</code></td><td>GET</td>
+          <td>Health check</td></tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

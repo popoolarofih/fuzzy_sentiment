@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Model Evaluation – Fuzzy Sentiment{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <h1>📈 Model Evaluation</h1>
+  <p class="hero-sub">Performance metrics of the Fuzzy Inference System evaluated on the IMDB dataset.</p>
+</div>
+
+{% if message %}
+<section class="card">
+  <div class="info-msg">ℹ️ {{ message|safe }}</div>
+  <p>To generate the evaluation report, run the following in your terminal:</p>
+  <pre class="code-block">python evaluate_model.py</pre>
+</section>
+{% endif %}
+
+{% if report %}
+<!-- Summary Stats -->
+<section class="card">
+  <h2>🏆 Summary</h2>
+  <div class="features-grid">
+    <div class="feat-box">
+      <div class="feat-name">Accuracy</div>
+      <div class="feat-val green">{{ "%.2f"|format(report.accuracy * 100) }}%</div>
+    </div>
+    <div class="feat-box">
+      <div class="feat-name">Sample Size</div>
+      <div class="feat-val">{{ report.sample_size }}</div>
+    </div>
+    {% for lbl in report.labels %}
+    <div class="feat-box">
+      <div class="feat-name">{{ lbl|capitalize }} F1</div>
+      <div class="feat-val">
+        {{ "%.3f"|format(report.classification_report[lbl]['f1-score']) }}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Charts -->
+{% if charts %}
+<section class="card">
+  <h2>📊 Classification Report – Bar Chart</h2>
+  <div class="chart-center">
+    <img src="data:image/png;base64,{{ charts.metrics_chart }}"
+         alt="Metrics Chart" class="chart-img-wide"/>
+  </div>
+</section>
+
+<section class="card">
+  <h2>🟦 Confusion Matrix</h2>
+  <div class="chart-center">
+    <img src="data:image/png;base64,{{ charts.confusion_matrix }}"
+         alt="Confusion Matrix" class="chart-img"/>
+  </div>
+</section>
+{% endif %}
+
+<!-- Full Classification Report Table -->
+<section class="card">
+  <h2>📋 Full Classification Report</h2>
+  <table class="eval-table">
+    <thead>
+      <tr>
+        <th>Class</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>Support</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for lbl in report.labels %}
+      {% set row = report.classification_report[lbl] %}
+      <tr>
+        <td><strong>{{ lbl|capitalize }}</strong></td>
+        <td>{{ "%.4f"|format(row.precision) }}</td>
+        <td>{{ "%.4f"|format(row.recall) }}</td>
+        <td>{{ "%.4f"|format(row['f1-score']) }}</td>
+        <td>{{ row.support|int }}</td>
+      </tr>
+      {% endfor %}
+      {% set avg = report.classification_report.get('weighted avg', {}) %}
+      {% if avg %}
+      <tr class="avg-row">
+        <td><strong>Weighted Avg</strong></td>
+        <td>{{ "%.4f"|format(avg.precision) }}</td>
+        <td>{{ "%.4f"|format(avg.recall) }}</td>
+        <td>{{ "%.4f"|format(avg['f1-score']) }}</td>
+        <td>{{ avg.support|int }}</td>
+      </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</section>
+
+<!-- Confusion Matrix raw numbers -->
+<section class="card">
+  <h2>🔢 Confusion Matrix (Values)</h2>
+  <table class="eval-table cm-table">
+    <thead>
+      <tr>
+        <th>True \ Pred</th>
+        {% for lbl in report.labels %}<th>{{ lbl|capitalize }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in report.confusion_matrix %}
+      <tr>
+        <td><strong>{{ report.labels[loop.index0]|capitalize }}</strong></td>
+        {% for val in row %}<td>{{ val }}</td>{% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Add enumerate filter support
+</script>
+{% endblock %}

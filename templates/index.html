@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Fuzzy Sentiment Analysis – Analyze{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <h1>Sentiment Analysis Based on Fuzzy Logic</h1>
+  <p class="hero-sub">Enter any text to receive a continuous, linguistically nuanced sentiment score
+     powered by a Mamdani Fuzzy Inference System.</p>
+</div>
+
+<!-- ── Input Panel ─────────────────────────────────────────────────────── -->
+<section class="card input-card">
+  <h2>📝 Text Input</h2>
+  <textarea id="inputText" placeholder="Paste a movie review, product review, or any opinion text here…" rows="6"></textarea>
+  <div class="input-controls">
+    <span id="charCount" class="char-count">0 / 5000</span>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="loadExample()">Load Example</button>
+      <button class="btn btn-primary" id="analyzeBtn" onclick="runAnalysis()">
+        <span id="btnText">🔍 Analyze Sentiment</span>
+        <span id="btnSpinner" class="spinner hidden"></span>
+      </button>
+    </div>
+  </div>
+  <div id="errorMsg" class="error-msg hidden"></div>
+</section>
+
+<!-- ── Results Section (hidden until analysis runs) ───────────────────── -->
+<div id="resultsSection" class="hidden">
+
+  <!-- Score Banner -->
+  <section class="card score-banner" id="scoreBanner">
+    <div class="score-left">
+      <div class="score-label" id="scoreLabel">—</div>
+      <div class="score-value" id="scoreValue">—</div>
+      <div class="score-sub">Defuzzified Sentiment Score (0 – 1)</div>
+    </div>
+    <div class="score-right">
+      <img id="gaugeImg" src="" alt="Sentiment Gauge" class="gauge-img"/>
+    </div>
+  </section>
+
+  <!-- Features Row -->
+  <section class="card">
+    <h2>📊 Extracted Features</h2>
+    <div class="features-grid">
+      <div class="feat-box">
+        <div class="feat-name">Sentiment Score (SS)</div>
+        <div class="feat-val" id="featSS">—</div>
+        <div class="feat-desc">AFINN lexicon normalised score</div>
+      </div>
+      <div class="feat-box">
+        <div class="feat-name">Negation Density (ND)</div>
+        <div class="feat-val" id="featND">—</div>
+        <div class="feat-desc">Proportion of negated tokens</div>
+      </div>
+      <div class="feat-box">
+        <div class="feat-name">Intensifier Ratio (IR)</div>
+        <div class="feat-val" id="featIR">—</div>
+        <div class="feat-desc">Intensifiers + downtoners ratio</div>
+      </div>
+      <div class="feat-box">
+        <div class="feat-name">Token Count</div>
+        <div class="feat-val" id="featTokens">—</div>
+        <div class="feat-desc">After preprocessing</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Membership Charts -->
+  <section class="card">
+    <h2>🔺 Fuzzy Membership Functions</h2>
+    <p class="section-note">The dashed vertical line shows the crisp input value activating
+       each fuzzy set.</p>
+    <div class="charts-grid">
+      <div>
+        <img id="ssChart" src="" alt="SS Membership Functions" class="chart-img"/>
+      </div>
+      <div>
+        <img id="ndChart" src="" alt="ND Membership Functions" class="chart-img"/>
+      </div>
+      <div>
+        <img id="irChart" src="" alt="IR Membership Functions" class="chart-img"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aggregated Output Chart -->
+  <section class="card">
+    <h2>⚙️ Fuzzy Inference Output</h2>
+    <div class="chart-center">
+      <img id="outputChart" src="" alt="Aggregated Output" class="chart-img-wide"/>
+    </div>
+  </section>
+
+  <!-- Membership Degrees Table -->
+  <section class="card">
+    <h2>📋 Membership Degrees</h2>
+    <div class="mem-tables">
+      <div>
+        <h3>Sentiment Score (SS)</h3>
+        <table class="mem-table" id="ssMembTable"></table>
+      </div>
+      <div>
+        <h3>Negation Density (ND)</h3>
+        <table class="mem-table" id="ndMembTable"></table>
+      </div>
+      <div>
+        <h3>Intensifier Ratio (IR)</h3>
+        <table class="mem-table" id="irMembTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activated Rules -->
+  <section class="card">
+    <h2>📜 Top Activated Rules</h2>
+    <table class="rules-table">
+      <thead>
+        <tr>
+          <th>#</th><th>IF SS is</th><th>AND ND is</th>
+          <th>AND IR is</th><th>THEN Output is</th><th>Firing Strength</th>
+        </tr>
+      </thead>
+      <tbody id="rulesBody"></tbody>
+    </table>
+  </section>
+
+  <!-- Preprocessing info -->
+  <section class="card collapsible">
+    <h2 onclick="toggleCollapse(this)">🔧 Preprocessing Details <span class="arrow">▼</span></h2>
+    <div class="collapsible-body">
+      <p><strong>Clean Text Preview:</strong></p>
+      <pre id="cleanText" class="code-block"></pre>
+      <p><strong>Negated Tokens:</strong> <span id="negTokens" class="badge-list"></span></p>
+      <p><strong>Processing Time:</strong> <span id="procTime"></span> s</p>
+    </div>
+  </section>
+
+</div><!-- /resultsSection -->
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

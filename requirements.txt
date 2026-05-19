@@ -1,0 +1,11 @@
+flask
+scikit-fuzzy
+numpy
+pandas
+scikit-learn
+nltk
+matplotlib
+seaborn
+networkx
+Werkzeug
+gunicorn
